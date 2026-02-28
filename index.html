@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Galeria por Sala</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📷</div>
+      <div>
+        <h1>Galeria por Sala-Projetos-Robotica-2026</h1>
+        <p>Escolha a turma no menu. Para ver as fotos, digite a senha da turma.</p>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <div class="badge" id="currentBadge">Turma: —</div>
+      <button class="btn ghost hidden" id="btnLock">Bloquear turma</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Turmas</h2>
+
+      <button class="menuItem" data-key="7ano">
+        <span>7º anos</span>
+        <span class="pill" id="pill-7ano">🔒</span>
+      </button>
+
+      <button class="menuItem" data-key="8ano">
+        <span>8º anos</span>
+        <span class="pill" id="pill-8ano">🔒</span>
+      </button>
+
+      <button class="menuItem" data-key="9ano">
+        <span>9º anos</span>
+        <span class="pill" id="pill-9ano">🔒</span>
+      </button>
+
+      <button class="menuItem" data-key="1ano">
+        <span>1º anos</span>
+        <span class="pill" id="pill-1ano">🔒</span>
+      </button>
+
+      <button class="menuItem" data-key="2ano">
+        <span>2º anos</span>
+        <span class="pill" id="pill-2ano">🔒</span>
+      </button>
+
+      <div class="tip">
+        <b>Como colocar suas fotos:</b>
+        <ol>
+          <li>Jogue as imagens na pasta <code>/imagens/7ano</code> (ou 8ano, 9ano...)</li>
+          <li>Edite a lista da turma no arquivo <code>app.js</code></li>
+          <li>Publique no GitHub Pages</li>
+        </ol>
+        <small>Obs.: por ser site estático, a “senha” é apenas para acesso simples (não é segurança forte).</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="panel">
+        <div class="panelHead">
+          <div>
+            <h2 id="panelTitle">Selecione uma turma</h2>
+            <p id="panelSub">Você verá a galeria após digitar a senha correta.</p>
+          </div>
+
+          <div class="searchBox">
+            <input id="search" placeholder="Pesquisar na turma..." disabled>
+          </div>
+        </div>
+
+        <div id="lockedState" class="locked">
+          <div class="lockedCard">
+            <div class="lockedIcon">🔒</div>
+            <div>
+              <h3>Turma bloqueada</h3>
+              <p>Escolha uma turma no menu e digite a senha para liberar as fotos.</p>
+            </div>
+            <button class="btn" id="btnUnlock">Liberar turma</button>
+          </div>
+        </div>
+
+        <div id="grid" class="grid hidden" aria-label="Galeria"></div>
+        <div id="empty" class="empty hidden">Nenhuma foto cadastrada nesta turma.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Visualização da foto">
+    <div class="modalBackdrop" id="modalBackdrop"></div>
+    <div class="modalContent" role="document">
+      <button id="closeModal" class="closeBtn" aria-label="Fechar">✕</button>
+      <img id="modalImg" alt="Imagem ampliada">
+      <div id="modalTitle" class="modalTitle"></div>
+      <div id="modalCaption" class="modalCaption"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
